@@ -27,26 +27,26 @@ public class BigIntCalculation {
     }
     
     private String add(String first, String second) {
-        Stack<Integer> bigBoy = new Stack<>();
-        Stack<Integer> bigBoy2 = new Stack<>();
+        Stack<Integer> operand = new Stack<>();
+        Stack<Integer> operand2 = new Stack<>();
         Stack<Integer> answer = new Stack<>();
 
         for (int i = 0; i < first.length(); i++) {
-            bigBoy.push(Character.getNumericValue(first.charAt(i)));
+            operand.push(Character.getNumericValue(first.charAt(i)));
         }
         for (int i = 0; i < second.length(); i++) {
-            bigBoy2.push(Character.getNumericValue(second.charAt(i)));
+            operand2.push(Character.getNumericValue(second.charAt(i)));
         }
 
         int carry = 0;
-        while (!bigBoy.isEmpty() || !bigBoy2.isEmpty() || carry != 0) {
+        while (!operand.isEmpty() || !operand2.isEmpty() || carry != 0) {
             int digit1 = 0;
             int digit2 = 0;
-            if (!bigBoy.isEmpty()) {
-                digit1 = bigBoy.pop();
+            if (!operand.isEmpty()) {
+                digit1 = operand.pop();
             }
-            if (!bigBoy2.isEmpty()) {
-                digit2 = bigBoy2.pop();
+            if (!operand2.isEmpty()) {
+                digit2 = operand2.pop();
             }
 
             int sum = digit1 + digit2 + carry;
@@ -58,23 +58,23 @@ public class BigIntCalculation {
     }
 
     private String subtract(String first, String second) {
-        Stack<Integer> bigBoy = new Stack<>();
-        Stack<Integer> bigBoy2 = new Stack<>();
+        Stack<Integer> operand = new Stack<>();
+        Stack<Integer> operand2 = new Stack<>();
         Stack<Integer> answer = new Stack<>();
 
         for (int i =0; i < first.length(); ++i) {
-        	bigBoy.push(Character.getNumericValue(first.charAt(i)));
+        	operand.push(Character.getNumericValue(first.charAt(i)));
         }
         for (int i = 0; i < second.length(); ++i) {
-        	bigBoy2.push(Character.getNumericValue(second.charAt(i)));
+        	operand2.push(Character.getNumericValue(second.charAt(i)));
         }
         int borrow = 0;
 
-        while (!bigBoy.isEmpty()) {
-            int digit1 = bigBoy.pop();
+        while (!operand.isEmpty()) {
+            int digit1 = operand.pop();
             int digit2 = 0;
 
-            if (!bigBoy2.isEmpty()) digit2 = bigBoy2.pop();
+            if (!operand2.isEmpty()) digit2 = operand2.pop();
 
             int diff = digit1 - digit2 - borrow;
 
