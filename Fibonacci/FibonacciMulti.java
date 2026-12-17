@@ -3,8 +3,7 @@ package Fibonacci;
  * @author enayalaborn
  * @Version 1.1.1
  * @Date 31 May 2026
- * This class is a single-threaded implementation of the Fibonacci sequence, 
- * the purpose is a demonstration of which program would perform better? Please see class "FibonacciMulti"
+ * This class is a single-threaded implementation of the Fibonacci sequence, the purpose is a demonstration of which program would perform better? Please see class "FibonacciIterative"
  */
 public class FibonacciMulti {
 
